@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Thermomètre de la Colère - TNI</title>
+    <!-- Chargement de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Police Fredoka pour une lisibilité parfaite sur TNI -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Tone.js pour les effets sonores -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <style>
+        body {
+            font-family: 'Fredoka', sans-serif;
+            user-select: none;
+            overflow: hidden;
+            background-color: #1c2128;
+            background-image:
+                radial-gradient(circle at center, rgba(15, 23, 42, 0.15) 0%, rgba(3, 7, 18, 0.65) 100%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%231b2028'/%3E%3C!-- Pierre 1 (haut gauche) --%3E%3Crect x='0' y='0' width='7' height='5' fill='%233d4450'/%3E%3Crect x='0' y='0' width='6' height='1' fill='%23545d6b'/%3E%3Crect x='0' y='1' width='1' height='3' fill='%234b5361'/%3E%3Crect x='1' y='4' width='6' height='1' fill='%232b313b'/%3E%3Crect x='6' y='1' width='1' height='3' fill='%232b313b'/%3E%3C!-- Pierre 2 (haut droite) --%3E%3Crect x='8' y='0' width='8' height='6' fill='%23353c47'/%3E%3Crect x='8' y='0' width='7' height='1' fill='%234c5563'/%3E%3Crect x='8' y='1' width='1' height='4' fill='%23454d5a'/%3E%3Crect x='9' y='5' width='7' height='1' fill='%23262c35'/%3E%3Crect x='15' y='1' width='1' height='4' fill='%23262c35'/%3E%3C!-- Pierre 3 (milieu gauche) --%3E%3Crect x='0' y='6' width='5' height='5' fill='%23323843'/%3E%3Crect x='0' y='6' width='4' height='1' fill='%2348505e'/%3E%3Crect x='1' y='10' width='4' height='1' fill='%23252a33'/%3E%3Crect x='4' y='7' width='1' height='3' fill='%23252a33'/%3E%3C!-- Pierre 4 (centre) --%3E%3Crect x='6' y='6' width='5' height='4' fill='%23434b58'/%3E%3Crect x='6' y='6' width='4' height='1' fill='%235b6575'/%3E%3Crect x='6' y='7' width='1' height='2' fill='%23515a68'/%3E%3Crect x='7' y='9' width='4' height='1' fill='%232e343f'/%3E%3Crect x='10' y='7' width='1' height='2' fill='%232e343f'/%3E%3C!-- Pierre 5 (milieu droite) --%3E%3Crect x='12' y='7' width='4' height='5' fill='%233a414d'/%3E%3Crect x='12' y='7' width='3' height='1' fill='%23505968'/%3E%3Crect x='12' y='11' width='4' height='1' fill='%23282e38'/%3E%3C!-- Pierre 6 (bas gauche) --%3E%3Crect x='0' y='12' width='8' height='4' fill='%233e4652'/%3E%3Crect x='0' y='12' width='7' height='1' fill='%23555f6e'/%3E%3Crect x='1' y='15' width='7' height='1' fill='%232a303a'/%3E%3Crect x='7' y='13' width='1' height='2' fill='%232a303a'/%3E%3C!-- Pierre 7 (bas droite) --%3E%3Crect x='9' y='11' width='7' height='5' fill='%23333a45'/%3E%3Crect x='9' y='11' width='6' height='1' fill='%234a5362'/%3E%3Crect x='9' y='12' width='1' height='3' fill='%23424a57'/%3E%3Crect x='10' y='15' width='6' height='1' fill='%23242932'/%3E%3Crect x='15' y='12' width='1' height='3' fill='%23242932'/%3E%3C/svg%3E");
+            background-size: 100% 100%, 96px 96px;
+            background-repeat: no-repeat, repeat;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-12px) rotate(-3deg); }
+            40%, 80% { transform: translateX(12px) rotate(3deg); }
+        }
+        .animate-shake {
+            animation: shake 0.35s ease-in-out;
+        }
+
+        @keyframes pulse-danger {
+            0%, 100% { filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.6)); }
+            50% { filter: drop-shadow(0 0 22px rgba(239, 68, 68, 0.95)); }
+        }
+        .danger-glow {
+            animation: pulse-danger 1.5s infinite;
+        }
+
+        @keyframes screen-tremble {
+            0%, 100% { transform: translate(0, 0); }
+            20% { transform: translate(-3px, 2px); }
+            40% { transform: translate(3px, -2px); }
+            60% { transform: translate(-3px, -1px); }
+            80% { transform: translate(2px, 3px); }
+        }
+        .screen-tremble {
+            animation: screen-tremble 0.16s infinite;
+        }
+
+        @keyframes red-flash {
+            0%, 100% {
+                background-color: rgba(239, 68, 68, 0.06);
+                box-shadow: inset 0 0 110px rgba(239, 68, 68, 0.4);
+            }
+            50% {
+                background-color: rgba(239, 68, 68, 0.25);
+                box-shadow: inset 0 0 190px rgba(239, 68, 68, 0.9);
+            }
+        }
+        .pressure-flash {
+            animation: red-flash 0.55s ease-in-out infinite;
+        }
+
+        #thermo-mercury, #thermo-bulb-fill {
+            transition: y 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), height 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), fill 0.5s ease;
+        }
+
+        .action-card {
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .action-card:active {
+            transform: scale(0.96);
+        }
+
+        .wood-texture {
+            background-color: #4a2e19;
+            background-image:
+                linear-gradient(rgba(20, 10, 4, 0.35), rgba(20, 10, 4, 0.45)),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23593720'/%3E%3C!-- Lignes de planches horizontales --%3E%3Crect x='0' y='3' width='16' height='1' fill='%233d2413'/%3E%3Crect x='0' y='7' width='16' height='1' fill='%233d2413'/%3E%3Crect x='0' y='11' width='16' height='1' fill='%233d2413'/%3E%3Crect x='0' y='15' width='16' height='1' fill='%233d2413'/%3E%3C!-- Joints verticaux décalés --%3E%3Crect x='7' y='0' width='1' height='3' fill='%233d2413'/%3E%3Crect x='14' y='4' width='1' height='3' fill='%233d2413'/%3E%3Crect x='4' y='8' width='1' height='3' fill='%233d2413'/%3E%3Crect x='11' y='12' width='1' height='3' fill='%233d2413'/%3E%3C!-- Reflets et veines du bois --%3E%3Crect x='0' y='0' width='7' height='1' fill='%23734a2c'/%3E%3Crect x='9' y='1' width='5' height='1' fill='%236b4428'/%3E%3Crect x='2' y='2' width='3' height='1' fill='%234a2d19'/%3E%3Crect x='1' y='4' width='12' height='1' fill='%23734a2c'/%3E%3Crect x='5' y='5' width='4' height='1' fill='%234a2d19'/%3E%3Crect x='10' y='6' width='3' height='1' fill='%236b4428'/%3E%3Crect x='5' y='8' width='10' height='1' fill='%23734a2c'/%3E%3Crect x='1' y='9' width='2' height='1' fill='%236b4428'/%3E%3Crect x='8' y='10' width='5' height='1' fill='%234a2d19'/%3E%3Crect x='0' y='12' width='10' height='1' fill='%23734a2c'/%3E%3Crect x='3' y='13' width='4' height='1' fill='%234a2d19'/%3E%3Crect x='13' y='13' width='2' height='1' fill='%236b4428'/%3E%3C/svg%3E");
+            background-size: 100% 100%, 96px 96px;
+            background-repeat: no-repeat, repeat;
+        }
+
+        @keyframes boom-burst {
+            0% { transform: scale(0.2); opacity: 1; }
+            60% { transform: scale(2.4); opacity: 0.95; }
+            100% { transform: scale(3.8); opacity: 0; }
+        }
+        .boom-burst {
+            animation: boom-burst 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes mega-shake {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            15% { transform: translate(-14px, 10px) rotate(-2deg) scale(1.03); }
+            30% { transform: translate(14px, -10px) rotate(2deg) scale(1.04); }
+            45% { transform: translate(-12px, -8px) rotate(-1.5deg) scale(1.02); }
+            60% { transform: translate(10px, 8px) rotate(1.5deg) scale(1.01); }
+            80% { transform: translate(-6px, 4px); }
+        }
+        .mega-shake {
+            animation: mega-shake 0.65s ease-out;
+        }
+    </style>
+</head>
+<body class="h-[100dvh] w-screen flex flex-col justify-between p-2 sm:p-4 md:p-6 text-white overflow-hidden">
+
+    <!-- EFFET DE PRESSION PROGRESSIF À L'ÉCRAN -->
+    <div id="pressure-overlay" class="fixed inset-0 pointer-events-none z-30 transition-all duration-500"></div>
+
+    <!-- EXPLOSION RÉALISTE (CANVAS) & RIDEAU DE TRANSITION (Surchauffe) -->
+    <canvas id="explosion-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-50 hidden"></canvas>
+    <canvas id="confetti-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-[60] hidden"></canvas>
+    <div id="fade-curtain" class="fixed inset-0 pointer-events-none z-50 opacity-0 bg-neutral-700/95 backdrop-grayscale"></div>
+
+    <!-- BOUTON OPTIONS EN HAUT À GAUCHE -->
+    <button id="options-toggle" onclick="openOptionsMenu()" class="fixed top-3 left-3 sm:top-4 sm:left-4 z-40 p-2.5 sm:p-3 bg-slate-900/80 hover:bg-slate-800 text-slate-300 rounded-2xl text-lg sm:text-xl transition cursor-pointer border border-slate-800 backdrop-blur-md shadow-lg" title="Options">
+        ⚙️
+    </button>
+
+    <!-- ZONE CENTRALE : THERMOMÈTRE À GAUCHE + MONSTRE & SITUATION À DROITE -->
+    <main class="w-full flex-1 min-h-0 grid grid-cols-[minmax(88px,22vw)_1fr] sm:grid-cols-[minmax(120px,20vw)_1fr] lg:grid-cols-[minmax(150px,18vw)_1fr] gap-2 sm:gap-6 lg:gap-10 items-center max-w-[1440px] mx-auto px-1 sm:px-4">
+
+        <!-- SECTION GAUCHE : LE THERMOMÈTRE SVG (Direct sur le fond, sans cadre) -->
+        <section class="flex flex-col items-center justify-center h-full min-h-0 py-1">
+            <div class="flex flex-col items-center justify-between h-full max-h-[72vh] w-full">
+                <!-- Flamme au sommet -->
+                <div id="flame-icon" class="text-2xl sm:text-4xl transition-all duration-300 opacity-20 scale-75 flex-shrink-0">
+                    🔥
+                </div>
+
+                <!-- Vrai Thermomètre en SVG -->
+                <div id="thermo-tube" class="relative flex items-center justify-center flex-1 w-full min-h-0 py-1">
+                    <svg id="thermo-svg" viewBox="0 0 150 350" class="h-full w-auto max-w-full overflow-visible drop-shadow-2xl">
+                        <defs>
+                            <!-- Corps extérieur du thermomètre -->
+                            <linearGradient id="thermo-body-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#334155"/>
+                                <stop offset="40%" stop-color="#475569"/>
+                                <stop offset="100%" stop-color="#1e293b"/>
+                            </linearGradient>
+                            <!-- Cavité intérieure -->
+                            <linearGradient id="thermo-cavity-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#020617"/>
+                                <stop offset="50%" stop-color="#0f172a"/>
+                                <stop offset="100%" stop-color="#020617"/>
+                            </linearGradient>
+                            <!-- Clip du liquide à l'intérieur du tube + réservoir -->
+                            <clipPath id="thermo-inner-clip">
+                                <rect x="52" y="24" width="22" height="240" rx="11"/>
+                                <circle cx="63" cy="292" r="30"/>
+                            </clipPath>
+                        </defs>
+
+                        <!-- Boîtier / Contour du thermomètre (tube + réservoir) -->
+                        <g stroke="#64748b" stroke-width="3">
+                            <rect x="43" y="14" width="40" height="252" rx="20" fill="url(#thermo-body-grad)"/>
+                            <circle cx="63" cy="292" r="40" fill="url(#thermo-body-grad)"/>
+                        </g>
+                        <!-- Jointure sans ligne entre tube et réservoir -->
+                        <rect x="44.5" y="244" width="37" height="26" fill="url(#thermo-body-grad)"/>
+
+                        <!-- Cavité en verre sombre -->
+                        <rect x="52" y="24" width="22" height="240" rx="11" fill="url(#thermo-cavity-grad)"/>
+                        <circle cx="63" cy="292" r="30" fill="url(#thermo-cavity-grad)"/>
+
+                        <!-- Liquide / Mercure animé -->
+                        <g clip-path="url(#thermo-inner-clip)">
+                            <circle id="thermo-bulb-fill" cx="63" cy="292" r="31" fill="#38bdf8"/>
+                            <rect id="thermo-mercury" x="50" y="214" width="26" height="86" fill="#38bdf8"/>
+                        </g>
+
+                        <!-- Reflets sur le verre -->
+                        <rect x="56" y="30" width="4" height="222" rx="2" fill="white" opacity="0.28"/>
+                        <path d="M 43 292 A 22 22 0 0 1 60 270" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" opacity="0.32"/>
+                        <circle cx="52" cy="282" r="3" fill="white" opacity="0.45"/>
+
+                        <!-- Graduations et valeurs -->
+                        <g stroke="#94a3b8" stroke-linecap="round" font-family="Fredoka, sans-serif" font-size="12" font-weight="700" fill="#cbd5e1">
+                            <!-- 100° -->
+                            <line x1="87" y1="32" x2="101" y2="32" stroke="#f87171" stroke-width="2.5"/>
+                            <text x="106" y="36" stroke="none" fill="#f87171">100°</text>
+                            <!-- 90° -->
+                            <line x1="87" y1="54.8" x2="95" y2="54.8" stroke-width="1.5"/>
+                            <!-- 80° -->
+                            <line x1="87" y1="77.6" x2="100" y2="77.6" stroke="#fb923c" stroke-width="2"/>
+                            <text x="106" y="81.6" stroke="none" fill="#fb923c">80°</text>
+                            <!-- 70° -->
+                            <line x1="87" y1="100.4" x2="95" y2="100.4" stroke-width="1.5"/>
+                            <!-- 60° -->
+                            <line x1="87" y1="123.2" x2="100" y2="123.2" stroke="#facc15" stroke-width="2"/>
+                            <text x="106" y="127.2" stroke="none" fill="#facc15">60°</text>
+                            <!-- 50° -->
+                            <line x1="87" y1="146" x2="95" y2="146" stroke-width="1.5"/>
+                            <!-- 40° -->
+                            <line x1="87" y1="168.8" x2="100" y2="168.8" stroke-width="2"/>
+                            <text x="106" y="172.8" stroke="none">40°</text>
+                            <!-- 30° -->
+                            <line x1="87" y1="191.6" x2="95" y2="191.6" stroke-width="1.5"/>
+                            <!-- 20° -->
+                            <line x1="87" y1="214.4" x2="100" y2="214.4" stroke="#38bdf8" stroke-width="2"/>
+                            <text x="106" y="218.4" stroke="none" fill="#38bdf8">20°</text>
+                            <!-- 10° -->
+                            <line x1="87" y1="237.2" x2="95" y2="237.2" stroke-width="1.5"/>
+                            <!-- 0° -->
+                            <line x1="87" y1="260" x2="100" y2="260" stroke="#38bdf8" stroke-width="2"/>
+                            <text x="106" y="264" stroke="none" fill="#38bdf8">0°</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Valeur numérique -->
+                <div class="mt-1 text-center flex-shrink-0">
+                    <span id="temp-text" class="text-[clamp(1.25rem,3vh,2rem)] font-black text-sky-400 drop-shadow-lg">20°</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION DROITE/CENTRE : MONSTRE & SITUATION (Sans cadre) -->
+        <section class="flex flex-col items-center justify-evenly text-center relative h-full min-h-0 py-1 sm:py-2 pr-2 sm:pr-6">
+            
+            <!-- Mise en situation épurée -->
+            <div class="max-w-3xl px-2 sm:px-6 flex-shrink-0">
+                <p id="situation-text" class="text-[clamp(1.05rem,2.5vw,2rem)] font-bold text-slate-100 leading-snug drop-shadow-md">
+                    « Quelqu'un a démoli mon fort de neige à la récré ! »
+                </p>
+            </div>
+
+            <!-- Visuel du Monstre (Direct sur le fond) & Points de vie -->
+            <div id="monster-container" class="relative flex flex-col items-center justify-center animate-float min-h-0">
+                <!-- Effet impact -->
+                <div id="effect-overlay" class="absolute inset-0 flex items-center justify-center text-6xl sm:text-8xl pointer-events-none opacity-0 transition-opacity duration-300 z-20">
+                    💦
+                </div>
+                
+                <!-- SVG du Monstre varié -->
+                <div id="monster-svg-wrapper" class="w-[clamp(130px,33vh,340px)] h-[clamp(130px,33vh,340px)] transition-transform duration-200 drop-shadow-2xl">
+                    <!-- SVG injecté en JS -->
+                </div>
+                
+                <h3 id="monster-name" class="text-[clamp(1rem,2.3vh,1.6rem)] font-bold text-slate-300 mt-1 tracking-wide">
+                    Dragon Colérique
+                </h3>
+            </div>
+
+            <!-- Indicateur de points de vie & consigne -->
+            <div class="flex flex-col items-center gap-1.5 flex-shrink-0">
+                <div class="flex items-center gap-2.5 bg-slate-900/60 backdrop-blur-sm border border-slate-800/80 px-4 sm:px-6 py-1.5 sm:py-2 rounded-2xl shadow-lg">
+                    <span class="text-[clamp(1.1rem,2.4vh,1.5rem)]">❤️</span>
+                    <span class="text-[clamp(1.1rem,2.4vh,1.5rem)] font-black text-rose-500">
+                        <span id="monster-hp">5</span> / <span id="monster-max-hp">5</span>
+                    </span>
+                </div>
+
+                <div id="feedback-banner" class="text-slate-400 font-medium text-xs sm:text-sm">
+                    Choisis une carte en bas pour agir
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- SECTION INFÉRIEURE : LES CARTES À PIGER (Tirer & Refroidir) -->
+    <footer class="w-full max-w-4xl mx-auto flex items-center justify-center gap-5 sm:gap-10 px-4 pt-1 pb-1 flex-shrink-0">
+        
+        <!-- CARTE 1 : TIRER (Fusil à eau) -->
+        <button id="card-shoot" onclick="playAction('shoot')" class="action-card group w-[clamp(124px,20vh,200px)] h-[clamp(128px,21vh,208px)] rounded-2xl p-1 sm:p-1.5 bg-slate-100 shadow-[0_14px_30px_rgba(0,0,0,0.65)] -rotate-2 hover:rotate-0 hover:-translate-y-2.5 hover:scale-105 cursor-pointer relative transition-all duration-200">
+            <div class="w-full h-full rounded-xl bg-gradient-to-b from-orange-500 via-red-500 to-rose-700 border border-white/50 p-2 flex flex-col items-center justify-between text-white relative overflow-hidden">
+                <!-- Indices de coin -->
+                <span class="absolute top-1 left-1.5 text-[10px] sm:text-xs font-black tracking-tight opacity-90">💦 -2❤️</span>
+                <span class="hidden sm:inline absolute bottom-1 right-1.5 text-xs font-black opacity-80 rotate-180">💦</span>
+
+                <!-- Illustration centrale encadrée -->
+                <div class="mt-3 sm:mt-4 w-[clamp(56px,10vh,96px)] h-[clamp(44px,8vh,78px)] rounded-xl bg-slate-950/35 border border-white/30 flex items-center justify-center shadow-inner group-hover:scale-105 transition-transform">
+                    <svg viewBox="0 0 100 100" class="w-[clamp(32px,6vh,56px)] h-[clamp(32px,6vh,56px)] drop-shadow">
+                        <rect x="30" y="20" width="38" height="20" rx="8" fill="#38bdf8" stroke="#ffffff" stroke-width="3"/>
+                        <path d="M20 42 H75 L82 52 L75 60 H45 L38 82 H24 L30 60 H20 Z" fill="#facc15" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+                        <rect x="75" y="45" width="12" height="12" rx="3" fill="#fb923c" stroke="#ffffff" stroke-width="2"/>
+                    </svg>
+                </div>
+
+                <!-- Titre & Effets -->
+                <div class="text-center">
+                    <span class="text-[clamp(0.95rem,2.1vh,1.3rem)] font-black tracking-wider uppercase block leading-none drop-shadow">Tirer</span>
+                    <span class="text-[10px] sm:text-[11px] font-bold text-orange-100 mt-0.5 block">⚔️ -2 vies • 🌡️ +25°</span>
+                </div>
+            </div>
+        </button>
+
+        <!-- CARTE 2 : REFROIDIR (Flocon de glace) -->
+        <button id="card-cool" onclick="openCoolQuiz()" class="action-card group w-[clamp(124px,20vh,200px)] h-[clamp(128px,21vh,208px)] rounded-2xl p-1 sm:p-1.5 bg-slate-100 shadow-[0_14px_30px_rgba(0,0,0,0.65)] rotate-2 hover:rotate-0 hover:-translate-y-2.5 hover:scale-105 cursor-pointer relative transition-all duration-200">
+            <div class="w-full h-full rounded-xl bg-gradient-to-b from-cyan-400 via-sky-500 to-blue-700 border border-white/50 p-2 flex flex-col items-center justify-between text-white relative overflow-hidden">
+                <!-- Indices de coin -->
+                <span class="absolute top-1 left-1.5 text-[10px] sm:text-xs font-black tracking-tight opacity-90">❄️ -35°</span>
+                <span class="hidden sm:inline absolute bottom-1 right-1.5 text-xs font-black opacity-80 rotate-180">❄️</span>
+
+                <!-- Illustration centrale encadrée -->
+                <div class="mt-3 sm:mt-4 w-[clamp(56px,10vh,96px)] h-[clamp(44px,8vh,78px)] rounded-xl bg-slate-950/35 border border-white/30 flex items-center justify-center shadow-inner group-hover:scale-105 transition-transform">
+                    <svg viewBox="0 0 100 100" class="w-[clamp(32px,6vh,56px)] h-[clamp(32px,6vh,56px)] drop-shadow">
+                        <g stroke="#ffffff" stroke-width="5" stroke-linecap="round">
+                            <line x1="50" y1="12" x2="50" y2="88"/>
+                            <line x1="12" y1="50" x2="88" y2="50"/>
+                            <line x1="23" y1="23" x2="77" y2="77"/>
+                            <line x1="77" y1="23" x2="23" y2="77"/>
+                        </g>
+                        <circle cx="50" cy="50" r="10" fill="#bae6fd" stroke="#ffffff" stroke-width="3"/>
+                    </svg>
+                </div>
+
+                <!-- Titre & Effets -->
+                <div class="text-center">
+                    <span class="text-[clamp(0.95rem,2.1vh,1.3rem)] font-black tracking-wider uppercase block leading-none drop-shadow">Refroidir</span>
+                    <span class="text-[10px] sm:text-[11px] font-bold text-cyan-100 mt-0.5 block">❄️ -35° • ❓ Question</span>
+                </div>
+            </div>
+        </button>
+
+    </footer>
+
+    <!-- MODALE INTERACTIVE -->
+    <div id="modal-overlay" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md hidden items-center justify-center p-4 z-50">
+        <div id="modal-card" class="relative wood-texture border-2 border-amber-900/80 rounded-3xl max-w-xl w-full p-8 md:p-10 text-center shadow-2xl">
+            <!-- Bouton fermer discret (utilisé pour le quiz) -->
+            <button id="modal-close-x" onclick="closeModal()" class="hidden absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-800/70 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center text-lg transition cursor-pointer" title="Fermer">
+                ✕
+            </button>
+
+            <div id="modal-emoji" class="text-6xl mb-4">🎉</div>
+            <h2 id="modal-title" class="text-2xl font-extrabold text-white mb-2">Titre</h2>
+            <p id="modal-message" class="text-slate-300 text-base mb-6 leading-relaxed">Message</p>
+            
+            <!-- Conteneur pour le Quiz de Refroidissement (épuré) -->
+            <div id="quiz-container" class="hidden space-y-6">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/25 text-sky-300 text-sm font-bold">
+                    <span>❄️</span>
+                    <span>-35°</span>
+                </div>
+                <p id="quiz-question" class="text-2xl font-bold text-white leading-snug px-2">Question...</p>
+                <div id="quiz-options" class="grid grid-cols-1 gap-3 text-left">
+                    <!-- Options injectées en JS -->
+                </div>
+            </div>
+
+            <button id="modal-btn" class="w-full py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-lg rounded-2xl transition cursor-pointer shadow-lg">
+                Continuer
+            </button>
+        </div>
+    </div>
+
+    <!-- MENU OPTIONS (Texture bois + Mode Développeur) -->
+    <div id="options-overlay" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md hidden items-center justify-center p-4 z-50">
+        <div class="relative wood-texture border-2 border-amber-900/80 rounded-3xl max-w-md w-full p-6 sm:p-8 text-left shadow-2xl space-y-5">
+            <button onclick="closeOptionsMenu()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-950/60 hover:bg-slate-900 text-amber-100/80 hover:text-white flex items-center justify-center text-lg transition cursor-pointer" title="Fermer">
+                ✕
+            </button>
+
+            <h2 class="text-2xl font-extrabold text-white flex items-center gap-2 drop-shadow">
+                <span>⚙️</span>
+                <span>Options</span>
+            </h2>
+
+            <!-- Option Son -->
+            <div class="flex items-center justify-between bg-slate-950/60 border border-amber-900/60 rounded-2xl px-4 py-3">
+                <span class="font-bold text-amber-50">Effets sonores</span>
+                <button id="options-sound-btn" onclick="toggleSoundFromOptions()" class="px-4 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm transition cursor-pointer border border-slate-700">
+                    🔊 Activé
+                </button>
+            </div>
+
+            <!-- Option Mode Développeur -->
+            <div class="flex items-center justify-between bg-slate-950/60 border border-amber-900/60 rounded-2xl px-4 py-3">
+                <div>
+                    <span class="font-bold text-amber-50 block">Mode Développeur</span>
+                    <span class="text-xs text-amber-200/75">Niveaux et animations</span>
+                </div>
+                <button id="dev-mode-btn" onclick="toggleDevMode()" class="px-4 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-sm transition cursor-pointer border border-slate-700">
+                    Désactivé
+                </button>
+            </div>
+
+            <!-- Panneau Développeur -->
+            <div id="dev-panel" class="hidden space-y-4 bg-slate-950/70 border border-amber-900/70 rounded-2xl p-4">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">Changer de niveau</p>
+                    <div id="dev-levels" class="grid grid-cols-1 gap-1.5">
+                        <!-- Injecté en JS -->
+                    </div>
+                </div>
+
+                <div class="pt-2 border-t border-amber-900/50 space-y-2">
+                    <p class="text-xs font-bold uppercase tracking-wider text-amber-300">Déclencher une animation</p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="triggerDevVictory()" class="py-2.5 px-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm rounded-xl transition cursor-pointer shadow">
+                            🏆 Victoire
+                        </button>
+                        <button onclick="triggerDevGameOver()" class="py-2.5 px-3 bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm rounded-xl transition cursor-pointer shadow">
+                            💥 Game Over
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="banque-de-questions.js"></script>
+    <script>
+        const MONSTERS = [
+            { 
+                name: "Dragon Colérique", 
+                hp: 5, 
+                type: "dragon", 
+                situation: "« Quelqu'un a démoli mon fort de neige à la récré ! »",
+                color: "#ef4444", secondaryColor: "#f97316" 
+            },
+            { 
+                name: "Vampire Grincheux", 
+                hp: 10, 
+                type: "vampire", 
+                situation: "« Mes amis ne veulent pas me faire de passe au hockey cosom ! »",
+                color: "#a855f7", secondaryColor: "#6366f1" 
+            },
+            { 
+                name: "Minotaure Furax", 
+                hp: 10, 
+                type: "minotaur", 
+                situation: "« Je ne suis pas capable de réussir ce numéro de math ! »",
+                color: "#f97316", secondaryColor: "#b45309" 
+            },
+            { 
+                name: "Monstre de Lave", 
+                hp: 15, 
+                type: "volcano", 
+                situation: "« J'ai été éliminé au ballon chasseur juste avant la fin ! »",
+                color: "#dc2626", secondaryColor: "#7f1d1d" 
+            },
+            { 
+                name: "Golem de Glace", 
+                hp: 15, 
+                type: "golem", 
+                situation: "« On m'accuse d'un mauvais coup que je n'ai pas fait ! »",
+                color: "#0ea5e9", secondaryColor: "#0284c7" 
+            }
+        ];
+
+        function assignRandomSituations() {
+            if (typeof SITUATIONS_QUEBEC === 'undefined' || !SITUATIONS_QUEBEC.length) return;
+            const pool = [...SITUATIONS_QUEBEC].sort(() => Math.random() - 0.5);
+            MONSTERS.forEach((m, i) => {
+                m.situation = pool[i % pool.length];
+            });
+        }
+
+        let currentMonsterIndex = 0;
+        let currentHp = MONSTERS[0].hp;
+        let temperature = 20;
+        let soundEnabled = true;
+        let isAnimating = false;
+
+        let synth = null;
+        let boomNoise = null;
+        function initAudio() {
+            if (!synth && window.Tone) {
+                synth = new Tone.PolySynth(Tone.Synth).toDestination();
+                const boomFilter = new Tone.Filter(380, "lowpass").toDestination();
+                boomNoise = new Tone.NoiseSynth({
+                    noise: { type: "brown" },
+                    envelope: { attack: 0.01, decay: 0.85, sustain: 0.05, release: 0.6 }
+                }).connect(boomFilter);
+            }
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (Tone.context.state !== 'running') Tone.start();
+                const now = Tone.now();
+                if (type === 'shoot') {
+                    synth.triggerAttackRelease(["C4", "G4"], "16n", now);
+                } else if (type === 'cool') {
+                    synth.triggerAttackRelease(["B5", "E6"], "8n", now);
+                } else if (type === 'gameover') {
+                    if (boomNoise) boomNoise.triggerAttackRelease("1n", now);
+                    synth.triggerAttackRelease(["C2", "G1"], "2n", now);
+                } else if (type === 'win') {
+                    synth.triggerAttackRelease("C5", "8n", now);
+                    synth.triggerAttackRelease("E5", "8n", now + 0.12);
+                    synth.triggerAttackRelease("G5", "8n", now + 0.24);
+                }
+            } catch (e) {}
+        }
+
+        function renderMonsterSVG(monster, ratio) {
+            const type = monster.type;
+            let innerContent = "";
+
+            if (type === 'dragon') {
+                innerContent = `
+                    <defs>
+                        <linearGradient id="dragon-body" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#ef4444"/>
+                            <stop offset="100%" stop-color="#991b1b"/>
+                        </linearGradient>
+                        <linearGradient id="dragon-belly" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#fdba74"/>
+                            <stop offset="100%" stop-color="#f97316"/>
+                        </linearGradient>
+                        <linearGradient id="dragon-wing" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#fb923c"/>
+                            <stop offset="100%" stop-color="#b91c1c"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Ailes -->
+                    <path d="M 65 115 C 25 85, 14 55, 22 40 C 36 52, 46 60, 56 54 C 52 72, 60 88, 72 95 Z" fill="url(#dragon-wing)" stroke="#7f1d1d" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M 175 115 C 215 85, 226 55, 218 40 C 204 52, 194 60, 184 54 C 188 72, 180 88, 168 95 Z" fill="url(#dragon-wing)" stroke="#7f1d1d" stroke-width="3" stroke-linejoin="round"/>
+                    <!-- Queue avec pointe -->
+                    <path d="M 162 182 Q 205 186 212 152" fill="none" stroke="#991b1b" stroke-width="14" stroke-linecap="round"/>
+                    <polygon points="212,140 226,154 202,162" fill="#f97316" stroke="#7f1d1d" stroke-width="2"/>
+                    <!-- Cornes -->
+                    <path d="M 80 62 Q 62 24 44 26 Q 60 44 68 72 Z" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/>
+                    <path d="M 160 62 Q 178 24 196 26 Q 180 44 172 72 Z" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/>
+                    <!-- Corps et tête -->
+                    <ellipse cx="120" cy="158" rx="52" ry="48" fill="url(#dragon-body)" stroke="#7f1d1d" stroke-width="3"/>
+                    <ellipse cx="120" cy="166" rx="33" ry="34" fill="url(#dragon-belly)"/>
+                    <!-- Écailles du ventre -->
+                    <path d="M 94 152 Q 120 160 146 152" fill="none" stroke="#c2410c" stroke-width="2.5" opacity="0.7"/>
+                    <path d="M 90 168 Q 120 176 150 168" fill="none" stroke="#c2410c" stroke-width="2.5" opacity="0.7"/>
+                    <path d="M 96 184 Q 120 192 144 184" fill="none" stroke="#c2410c" stroke-width="2.5" opacity="0.7"/>
+                    <!-- Tête -->
+                    <rect x="64" y="54" width="112" height="86" rx="38" fill="url(#dragon-body)" stroke="#7f1d1d" stroke-width="3"/>
+                    <!-- Crête dorsale -->
+                    <polygon points="112,54 120,34 128,54" fill="#f97316" stroke="#7f1d1d" stroke-width="2"/>
+                    <!-- Yeux furieux -->
+                    <circle cx="92" cy="92" r="14" fill="#fef9c3" stroke="#7f1d1d" stroke-width="2"/>
+                    <ellipse cx="94" cy="93" rx="5" ry="9" fill="#18181b"/>
+                    <circle cx="96" cy="89" r="2.2" fill="white"/>
+                    <circle cx="148" cy="92" r="14" fill="#fef9c3" stroke="#7f1d1d" stroke-width="2"/>
+                    <ellipse cx="146" cy="93" rx="5" ry="9" fill="#18181b"/>
+                    <circle cx="148" cy="89" r="2.2" fill="white"/>
+                    <!-- Sourcils froncés -->
+                    <path d="M 74 75 L 108 86" stroke="#450a0a" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M 166 75 L 132 86" stroke="#450a0a" stroke-width="6" stroke-linecap="round"/>
+                    <!-- Narines + fumée -->
+                    <circle cx="108" cy="112" r="3.5" fill="#450a0a"/>
+                    <circle cx="132" cy="112" r="3.5" fill="#450a0a"/>
+                    <circle cx="98" cy="108" r="4" fill="#fed7aa" opacity="0.5"/>
+                    <circle cx="142" cy="108" r="4" fill="#fed7aa" opacity="0.5"/>
+                    <!-- Bouche et crocs -->
+                    <path d="M 88 124 Q 120 116 152 124 Q 144 138 120 136 Q 96 138 88 124 Z" fill="#450a0a"/>
+                    <polygon points="96,124 102,134 108,124" fill="white"/>
+                    <polygon points="132,124 138,134 144,124" fill="white"/>
+                    <!-- Pattes / Griffes -->
+                    <ellipse cx="84" cy="202" rx="18" ry="11" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2.5"/>
+                    <ellipse cx="156" cy="202" rx="18" ry="11" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2.5"/>
+                `;
+            } else if (type === 'vampire') {
+                innerContent = `
+                    <defs>
+                        <linearGradient id="vamp-cape" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#1e1b4b"/>
+                            <stop offset="100%" stop-color="#0f172a"/>
+                        </linearGradient>
+                        <linearGradient id="vamp-skin" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#e9d5ff"/>
+                            <stop offset="100%" stop-color="#c084fc"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Cape haute -->
+                    <path d="M 46 82 L 26 206 L 214 206 L 194 82 Q 160 112 120 112 Q 80 112 46 82 Z" fill="url(#vamp-cape)" stroke="#4c1d95" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M 54 92 L 74 146 L 166 146 L 186 92 Q 154 116 120 116 Q 86 116 54 92 Z" fill="#991b1b"/>
+                    <!-- Oreilles pointues -->
+                    <polygon points="68,94 42,84 62,114" fill="#c084fc" stroke="#6b21a8" stroke-width="2.5" stroke-linejoin="round"/>
+                    <polygon points="172,94 198,84 178,114" fill="#c084fc" stroke="#6b21a8" stroke-width="2.5" stroke-linejoin="round"/>
+                    <!-- Corps / Costume -->
+                    <path d="M 76 142 L 164 142 L 176 206 L 64 206 Z" fill="#312e81" stroke="#1e1b4b" stroke-width="3"/>
+                    <!-- Noeud papillon chauve-souris -->
+                    <polygon points="120,154 96,144 100,164" fill="#ef4444"/>
+                    <polygon points="120,154 144,144 140,164" fill="#ef4444"/>
+                    <circle cx="120" cy="154" r="6" fill="#dc2626"/>
+                    <!-- Tête -->
+                    <rect x="66" y="48" width="108" height="98" rx="44" fill="url(#vamp-skin)" stroke="#6b21a8" stroke-width="3"/>
+                    <!-- Cheveux en pointe de veuve -->
+                    <path d="M 66 86 Q 68 42 120 42 Q 172 42 174 86 Q 152 64 134 72 L 120 88 L 106 72 Q 88 64 66 86 Z" fill="#0f172a"/>
+                    <!-- Yeux rouges perçants -->
+                    <ellipse cx="94" cy="100" rx="13" ry="11" fill="white" stroke="#4c1d95" stroke-width="2"/>
+                    <circle cx="96" cy="100" r="6" fill="#dc2626"/>
+                    <circle cx="96" cy="100" r="2.5" fill="#0f172a"/>
+                    <circle cx="98" cy="97" r="2" fill="white"/>
+                    <ellipse cx="146" cy="100" rx="13" ry="11" fill="white" stroke="#4c1d95" stroke-width="2"/>
+                    <circle cx="144" cy="100" r="6" fill="#dc2626"/>
+                    <circle cx="144" cy="100" r="2.5" fill="#0f172a"/>
+                    <circle cx="146" cy="97" r="2" fill="white"/>
+                    <!-- Sourcils grincheux -->
+                    <path d="M 76 84 L 108 92" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M 164 84 L 132 92" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+                    <!-- Bouche et crocs -->
+                    <path d="M 94 128 Q 120 118 146 128" fill="none" stroke="#3b0764" stroke-width="4" stroke-linecap="round"/>
+                    <polygon points="98,125 104,141 110,124" fill="white" stroke="#cbd5e1" stroke-width="1"/>
+                    <polygon points="130,124 136,141 142,125" fill="white" stroke="#cbd5e1" stroke-width="1"/>
+                `;
+            } else if (type === 'minotaur') {
+                innerContent = `
+                    <defs>
+                        <linearGradient id="mino-fur" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#fb923c"/>
+                            <stop offset="100%" stop-color="#9a3412"/>
+                        </linearGradient>
+                        <linearGradient id="mino-horn" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#fefce8"/>
+                            <stop offset="100%" stop-color="#cbd5e1"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Épaules musclées -->
+                    <path d="M 46 206 C 46 150, 74 136, 120 136 C 166 136, 194 150, 194 206 Z" fill="#7c2d12" stroke="#431407" stroke-width="3"/>
+                    <!-- Grandes cornes courbées -->
+                    <path d="M 68 74 C 24 68, 16 28, 38 16 C 36 38, 52 50, 76 56 Z" fill="url(#mino-horn)" stroke="#64748b" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M 172 74 C 216 68, 224 28, 202 16 C 204 38, 188 50, 164 56 Z" fill="url(#mino-horn)" stroke="#64748b" stroke-width="2.5" stroke-linejoin="round"/>
+                    <!-- Oreilles -->
+                    <ellipse cx="56" cy="90" rx="14" ry="8" transform="rotate(-20 56 90)" fill="#9a3412" stroke="#431407" stroke-width="2"/>
+                    <ellipse cx="184" cy="90" rx="14" ry="8" transform="rotate(20 184 90)" fill="#9a3412" stroke="#431407" stroke-width="2"/>
+                    <!-- Tête de taureau -->
+                    <rect x="64" y="48" width="112" height="110" rx="34" fill="url(#mino-fur)" stroke="#431407" stroke-width="3"/>
+                    <!-- Touffe de poils sur le front -->
+                    <path d="M 96 48 L 106 32 L 118 46 L 128 28 L 140 48 Z" fill="#7c2d12" stroke="#431407" stroke-width="2" stroke-linejoin="round"/>
+                    <!-- Yeux ambrés furieux -->
+                    <circle cx="92" cy="90" r="13" fill="#fef08a" stroke="#431407" stroke-width="2.5"/>
+                    <circle cx="93" cy="91" r="6" fill="#18181b"/>
+                    <circle cx="95" cy="88" r="2" fill="white"/>
+                    <circle cx="148" cy="90" r="13" fill="#fef08a" stroke="#431407" stroke-width="2.5"/>
+                    <circle cx="147" cy="91" r="6" fill="#18181b"/>
+                    <circle cx="149" cy="88" r="2" fill="white"/>
+                    <!-- Arcade sourcilière -->
+                    <path d="M 74 72 L 110 84" stroke="#431407" stroke-width="7" stroke-linecap="round"/>
+                    <path d="M 166 72 L 130 84" stroke="#431407" stroke-width="7" stroke-linecap="round"/>
+                    <!-- Museau + Anneau doré -->
+                    <rect x="80" y="108" width="80" height="44" rx="20" fill="#fed7aa" stroke="#9a3412" stroke-width="2.5"/>
+                    <ellipse cx="102" cy="126" rx="6" ry="8" fill="#431407"/>
+                    <ellipse cx="138" cy="126" rx="6" ry="8" fill="#431407"/>
+                    <path d="M 106 138 A 14 14 0 1 0 134 138" fill="none" stroke="#eab308" stroke-width="5.5" stroke-linecap="round"/>
+                    <!-- Fumée des narines -->
+                    <circle cx="72" cy="124" r="6" fill="white" opacity="0.45"/>
+                    <circle cx="168" cy="124" r="6" fill="white" opacity="0.45"/>
+                `;
+            } else if (type === 'volcano') {
+                innerContent = `
+                    <defs>
+                        <linearGradient id="lava-rock" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#450a0a"/>
+                            <stop offset="100%" stop-color="#1c1917"/>
+                        </linearGradient>
+                        <linearGradient id="lava-glow" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#fef08a"/>
+                            <stop offset="50%" stop-color="#f97316"/>
+                            <stop offset="100%" stop-color="#dc2626"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Lave jaillissante au sommet -->
+                    <path d="M 90 52 C 74 22, 92 12, 108 32 C 116 10, 134 14, 132 34 C 150 18, 166 28, 150 52 Z" fill="url(#lava-glow)"/>
+                    <circle cx="82" cy="24" r="5" fill="#facc15"/>
+                    <circle cx="158" cy="22" r="4" fill="#fb923c"/>
+                    <circle cx="122" cy="12" r="4" fill="#fef08a"/>
+                    <!-- Corps rocheux volcanique -->
+                    <path d="M 38 202 L 62 114 L 82 50 L 158 50 L 178 114 L 202 202 Z" fill="url(#lava-rock)" stroke="#7f1d1d" stroke-width="3" stroke-linejoin="round"/>
+                    <!-- Fissures de magma -->
+                    <path d="M 64 134 L 88 148 L 76 176" fill="none" stroke="#f97316" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M 176 134 L 152 152 L 166 180" fill="none" stroke="#f97316" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M 102 52 Q 120 74 138 52 L 130 68 Q 120 78 110 68 Z" fill="url(#lava-glow)"/>
+                    <!-- Yeux incandescents -->
+                    <polygon points="78,96 108,106 84,116" fill="#fef08a" stroke="#f97316" stroke-width="2"/>
+                    <polygon points="162,96 132,106 156,116" fill="#fef08a" stroke="#f97316" stroke-width="2"/>
+                    <!-- Bouche en fusion -->
+                    <path d="M 82 140 L 96 132 L 108 144 L 120 132 L 132 144 L 144 132 L 158 140 L 146 164 L 120 156 L 94 164 Z" fill="url(#lava-glow)" stroke="#9a3412" stroke-width="2" stroke-linejoin="round"/>
+                `;
+            } else { // Golem de Glace
+                innerContent = `
+                    <defs>
+                        <linearGradient id="ice-body" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#7dd3fc"/>
+                            <stop offset="50%" stop-color="#0284c7"/>
+                            <stop offset="100%" stop-color="#0c4a6e"/>
+                        </linearGradient>
+                        <linearGradient id="ice-crystal" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#e0f2fe"/>
+                            <stop offset="100%" stop-color="#38bdf8"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Cristaux de glace sur les épaules et la tête -->
+                    <polygon points="62,64 42,24 84,48" fill="url(#ice-crystal)" stroke="#0369a1" stroke-width="2.5" stroke-linejoin="round"/>
+                    <polygon points="178,64 198,24 156,48" fill="url(#ice-crystal)" stroke="#0369a1" stroke-width="2.5" stroke-linejoin="round"/>
+                    <polygon points="104,46 120,16 136,46" fill="url(#ice-crystal)" stroke="#0369a1" stroke-width="2.5" stroke-linejoin="round"/>
+                    <!-- Épaules massives facettées -->
+                    <polygon points="34,198 48,128 84,116 156,116 192,128 206,198" fill="url(#ice-body)" stroke="#0369a1" stroke-width="3" stroke-linejoin="round"/>
+                    <!-- Coeur runique lumineux -->
+                    <polygon points="120,146 136,166 120,186 104,166" fill="#bae6fd" stroke="#e0f2fe" stroke-width="2.5"/>
+                    <!-- Tête géométrique de glace -->
+                    <polygon points="72,50 168,50 178,108 154,132 86,132 62,108" fill="url(#ice-body)" stroke="#38bdf8" stroke-width="3" stroke-linejoin="round"/>
+                    <!-- Facette de lumière -->
+                    <polygon points="74,52 120,52 96,128 65,106" fill="white" opacity="0.14"/>
+                    <!-- Yeux glacials -->
+                    <polygon points="78,86 108,92 104,104 80,100" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+                    <polygon points="162,86 132,92 136,104 160,100" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+                    <!-- Mâchoire de glace -->
+                    <path d="M 92 114 L 106 120 L 120 114 L 134 120 L 148 114" fill="none" stroke="#bae6fd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                `;
+            }
+
+            return `
+                <svg viewBox="0 0 240 220" class="w-full h-full drop-shadow-2xl">
+                    ${innerContent}
+                </svg>
+            `;
+        }
+
+        const MONSTER_THEMES = {
+            // 1. Dragon : Pierres irrégulières (Cobblestone)
+            dragon: {
+                vignette: 'rgba(15, 23, 42, 0.15)',
+                pattern: `
+                    <rect width='16' height='16' fill='#1b2028'/>
+                    <rect x='0' y='0' width='7' height='5' fill='#3d4450'/><rect x='0' y='0' width='6' height='1' fill='#545d6b'/><rect x='1' y='4' width='6' height='1' fill='#2b313b'/>
+                    <rect x='8' y='0' width='8' height='6' fill='#353c47'/><rect x='8' y='0' width='7' height='1' fill='#4c5563'/><rect x='9' y='5' width='7' height='1' fill='#262c35'/>
+                    <rect x='0' y='6' width='5' height='5' fill='#323843'/><rect x='0' y='6' width='4' height='1' fill='#48505e'/><rect x='1' y='10' width='4' height='1' fill='#252a33'/>
+                    <rect x='6' y='6' width='5' height='4' fill='#434b58'/><rect x='6' y='6' width='4' height='1' fill='#5b6575'/><rect x='7' y='9' width='4' height='1' fill='#2e343f'/>
+                    <rect x='12' y='7' width='4' height='5' fill='#3a414d'/><rect x='12' y='7' width='3' height='1' fill='#505968'/><rect x='12' y='11' width='4' height='1' fill='#282e38'/>
+                    <rect x='0' y='12' width='8' height='4' fill='#3e4652'/><rect x='0' y='12' width='7' height='1' fill='#555f6e'/><rect x='1' y='15' width='7' height='1' fill='#2a303a'/>
+                    <rect x='9' y='11' width='7' height='5' fill='#333a45'/><rect x='9' y='11' width='6' height='1' fill='#4a5362'/><rect x='10' y='15' width='6' height='1' fill='#242932'/>
+                `
+            },
+            // 2. Vampire : Briques de château en quinconce
+            vampire: {
+                vignette: 'rgba(49, 16, 86, 0.28)',
+                pattern: `
+                    <rect width='16' height='16' fill='#120c22'/>
+                    <rect x='0' y='0' width='7' height='3' fill='#2c204a'/><rect x='0' y='0' width='7' height='1' fill='#43326e'/>
+                    <rect x='8' y='0' width='8' height='3' fill='#251a3f'/><rect x='8' y='0' width='8' height='1' fill='#3b2b63'/>
+                    <rect x='0' y='4' width='3' height='3' fill='#251a3f'/><rect x='0' y='4' width='3' height='1' fill='#3b2b63'/>
+                    <rect x='4' y='4' width='7' height='3' fill='#332556'/><rect x='4' y='4' width='7' height='1' fill='#4d397d'/>
+                    <rect x='12' y='4' width='4' height='3' fill='#2c204a'/><rect x='12' y='4' width='4' height='1' fill='#43326e'/>
+                    <rect x='0' y='8' width='7' height='3' fill='#261b40'/><rect x='0' y='8' width='7' height='1' fill='#3e2e66'/>
+                    <rect x='8' y='8' width='8' height='3' fill='#302350'/><rect x='8' y='8' width='8' height='1' fill='#493778'/>
+                    <rect x='0' y='12' width='3' height='3' fill='#2c204a'/><rect x='0' y='12' width='3' height='1' fill='#43326e'/>
+                    <rect x='4' y='12' width='7' height='3' fill='#23183b'/><rect x='4' y='12' width='7' height='1' fill='#3a295e'/>
+                    <rect x='12' y='12' width='4' height='3' fill='#332556'/><rect x='12' y='12' width='4' height='1' fill='#4d397d'/>
+                `
+            },
+            // 3. Minotaure : Dalles de labyrinthe sculptées (carrés concentriques)
+            minotaur: {
+                vignette: 'rgba(67, 20, 7, 0.22)',
+                pattern: `
+                    <rect width='16' height='16' fill='#29170b'/>
+                    <rect x='1' y='1' width='14' height='14' fill='#59341d'/>
+                    <rect x='1' y='1' width='14' height='1' fill='#7d4b2b'/><rect x='1' y='1' width='1' height='14' fill='#7d4b2b'/>
+                    <rect x='3' y='3' width='10' height='10' fill='#361e10'/>
+                    <rect x='4' y='4' width='8' height='8' fill='#6b3f23'/>
+                    <rect x='4' y='4' width='8' height='1' fill='#8c5532'/>
+                    <rect x='6' y='6' width='4' height='4' fill='#2e190d'/>
+                    <rect x='7' y='7' width='2' height='2' fill='#85502f'/>
+                `
+            },
+            // 4. Monstre de Lave : Basalte volcanique et veines de magma diagonales
+            volcano: {
+                vignette: 'rgba(127, 29, 29, 0.28)',
+                pattern: `
+                    <rect width='16' height='16' fill='#1c1313'/>
+                    <rect x='1' y='1' width='5' height='5' fill='#2b1c1c'/><rect x='10' y='2' width='4' height='6' fill='#261818'/>
+                    <rect x='3' y='9' width='6' height='5' fill='#2b1c1c'/><rect x='11' y='10' width='4' height='4' fill='#332020'/>
+                    <rect x='0' y='3' width='2' height='1' fill='#ea580c'/><rect x='2' y='4' width='2' height='2' fill='#f97316'/><rect x='4' y='6' width='2' height='1' fill='#facc15'/>
+                    <rect x='6' y='7' width='3' height='2' fill='#ea580c'/><rect x='9' y='9' width='2' height='2' fill='#f97316'/><rect x='11' y='11' width='2' height='2' fill='#dc2626'/>
+                    <rect x='13' y='13' width='3' height='1' fill='#ea580c'/><rect x='8' y='0' width='1' height='3' fill='#dc2626'/><rect x='9' y='2' width='2' height='1' fill='#f97316'/>
+                    <rect x='2' y='12' width='2' height='2' fill='#dc2626'/><rect x='4' y='14' width='1' height='2' fill='#ea580c'/>
+                `
+            },
+            // 5. Golem de Glace : Cristaux et losanges de glace facettés
+            golem: {
+                vignette: 'rgba(12, 74, 110, 0.22)',
+                pattern: `
+                    <rect width='16' height='16' fill='#0b273d'/>
+                    <rect x='7' y='1' width='2' height='14' fill='#15466b'/>
+                    <rect x='5' y='3' width='6' height='10' fill='#18507a'/>
+                    <rect x='3' y='5' width='10' height='6' fill='#1d5c8c'/>
+                    <rect x='1' y='7' width='14' height='2' fill='#226ba1'/>
+                    <rect x='7' y='2' width='1' height='4' fill='#7dd3fc'/>
+                    <rect x='5' y='5' width='2' height='2' fill='#38bdf8'/>
+                    <rect x='7' y='7' width='2' height='2' fill='#bae6fd'/>
+                    <rect x='0' y='0' width='2' height='2' fill='#15466b'/><rect x='14' y='0' width='2' height='2' fill='#15466b'/>
+                    <rect x='0' y='14' width='2' height='2' fill='#15466b'/><rect x='14' y='14' width='2' height='2' fill='#15466b'/>
+                `
+            }
+        };
+
+        function applyMonsterBackground(type) {
+            const t = MONSTER_THEMES[type] || MONSTER_THEMES.dragon;
+            const inner = t.pattern.replace(/\s+/g, ' ').trim();
+            const svgData = encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'>${inner}</svg>`);
+            document.body.style.backgroundImage = `radial-gradient(circle at center, ${t.vignette} 0%, rgba(3, 7, 18, 0.7) 100%), url("data:image/svg+xml,${svgData}")`;
+        }
+
+        function updateUI() {
+            const monster = MONSTERS[currentMonsterIndex];
+            applyMonsterBackground(monster.type);
+            document.getElementById('situation-text').textContent = monster.situation;
+            document.getElementById('monster-name').textContent = monster.name;
+            document.getElementById('monster-hp').textContent = currentHp;
+            document.getElementById('monster-max-hp').textContent = monster.hp;
+            document.getElementById('monster-svg-wrapper').innerHTML = renderMonsterSVG(monster, currentHp / monster.hp);
+
+            const thermoMercury = document.getElementById('thermo-mercury');
+            const thermoBulbFill = document.getElementById('thermo-bulb-fill');
+            const tempText = document.getElementById('temp-text');
+            const flameIcon = document.getElementById('flame-icon');
+            const thermoSvg = document.getElementById('thermo-svg');
+
+            const clampedTemp = Math.max(0, Math.min(100, temperature));
+            const fillHeight = (clampedTemp / 100) * 228;
+            const mercuryY = 260 - fillHeight;
+            thermoMercury.setAttribute('y', mercuryY);
+            thermoMercury.setAttribute('height', fillHeight + 40);
+            tempText.textContent = `${temperature}°`;
+
+            thermoSvg.classList.remove('danger-glow');
+            let liquidColor = '#38bdf8';
+            if (temperature <= 30) {
+                liquidColor = '#38bdf8';
+                tempText.className = 'text-[clamp(1.25rem,3vh,2rem)] font-black text-sky-400 drop-shadow-lg';
+                flameIcon.className = 'text-[clamp(1.5rem,4vh,2.5rem)] transition-all duration-300 opacity-20 scale-75 flex-shrink-0';
+            } else if (temperature <= 65) {
+                liquidColor = '#facc15';
+                tempText.className = 'text-[clamp(1.25rem,3vh,2rem)] font-black text-amber-400 drop-shadow-lg';
+                flameIcon.className = 'text-[clamp(1.5rem,4vh,2.5rem)] transition-all duration-300 opacity-60 scale-90 flex-shrink-0';
+            } else if (temperature < 100) {
+                liquidColor = '#f97316';
+                tempText.className = 'text-[clamp(1.25rem,3vh,2rem)] font-black text-orange-400 drop-shadow-lg';
+                flameIcon.className = 'text-[clamp(1.5rem,4vh,2.5rem)] transition-all duration-300 opacity-100 scale-110 animate-bounce flex-shrink-0';
+                thermoSvg.classList.add('danger-glow');
+            } else {
+                liquidColor = '#ef4444';
+                tempText.className = 'text-[clamp(1.25rem,3vh,2rem)] font-black text-red-500 drop-shadow-lg';
+                flameIcon.className = 'text-[clamp(1.8rem,4.8vh,3rem)] transition-all duration-300 opacity-100 scale-125 flex-shrink-0';
+                thermoSvg.classList.add('danger-glow');
+            }
+
+            thermoMercury.setAttribute('fill', liquidColor);
+            thermoBulbFill.setAttribute('fill', liquidColor);
+
+            // Effet de pression progressif sur l'écran selon la température
+            const pressureOverlay = document.getElementById('pressure-overlay');
+            const mainEl = document.querySelector('main');
+            const footerEl = document.querySelector('footer');
+
+            pressureOverlay.classList.remove('pressure-flash');
+            mainEl.classList.remove('screen-tremble');
+            footerEl.classList.remove('screen-tremble');
+
+            if (temperature <= 30) {
+                pressureOverlay.style.backgroundColor = 'transparent';
+                pressureOverlay.style.boxShadow = 'none';
+            } else if (temperature <= 65) {
+                const intensity = (temperature - 30) / 35;
+                pressureOverlay.style.backgroundColor = `rgba(245, 158, 11, ${(0.03 + intensity * 0.05).toFixed(3)})`;
+                pressureOverlay.style.boxShadow = `inset 0 0 ${Math.round(70 + intensity * 40)}px rgba(245, 158, 11, ${(0.18 + intensity * 0.22).toFixed(2)})`;
+            } else if (temperature < 80) {
+                pressureOverlay.style.backgroundColor = 'rgba(249, 115, 22, 0.1)';
+                pressureOverlay.style.boxShadow = 'inset 0 0 140px rgba(249, 115, 22, 0.55)';
+            } else {
+                pressureOverlay.style.backgroundColor = '';
+                pressureOverlay.style.boxShadow = '';
+                pressureOverlay.classList.add('pressure-flash');
+                mainEl.classList.add('screen-tremble');
+                footerEl.classList.add('screen-tremble');
+            }
+        }
+
+        function triggerEffect(emoji, anim) {
+            const overlay = document.getElementById('effect-overlay');
+            const box = document.getElementById('monster-svg-wrapper');
+            overlay.textContent = emoji;
+            overlay.classList.remove('opacity-0');
+            overlay.classList.add('opacity-100', 'scale-125');
+            if (anim) box.classList.add(anim);
+            setTimeout(() => {
+                overlay.classList.remove('opacity-100', 'scale-125');
+                overlay.classList.add('opacity-0');
+                if (anim) box.classList.remove(anim);
+            }, 400);
+        }
+
+        function playAction(type) {
+            if (isAnimating) return;
+            isAnimating = true;
+            setTimeout(() => { isAnimating = false; }, 350);
+
+            const feedback = document.getElementById('feedback-banner');
+
+            if (type === 'shoot') {
+                playSound('shoot');
+                currentHp = Math.max(0, currentHp - 2);
+                temperature = Math.min(100, temperature + 25);
+                triggerEffect('💦', 'animate-shake');
+                feedback.textContent = "⚔️ -2 vies au monstre | 🌡️ +25° de chaleur";
+                updateUI();
+
+                if (temperature >= 100) {
+                    setTimeout(() => handleGameOver(), 400);
+                    return;
+                }
+                if (currentHp <= 0) {
+                    setTimeout(() => handleMonsterDefeated(), 400);
+                    return;
+                }
+            }
+        }
+
+        function openCoolQuiz() {
+            if (isAnimating) return;
+            const randomQuiz = QUIZ_QUESTIONS[Math.floor(Math.random() * QUIZ_QUESTIONS.length)];
+            
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+            
+            randomQuiz.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = "w-full py-4 px-5 bg-slate-950/65 hover:bg-sky-900/75 text-slate-100 hover:text-white text-lg font-semibold rounded-2xl text-left border border-amber-900/60 hover:border-sky-400/70 transition-all cursor-pointer active:scale-[0.99] shadow-md";
+                btn.textContent = opt.text;
+                btn.onclick = () => handleQuizAnswer(opt.correct);
+                optionsContainer.appendChild(btn);
+            });
+
+            showModal({
+                showQuiz: true,
+                quizQuestion: randomQuiz.q
+            });
+        }
+
+        function handleQuizAnswer(isCorrect) {
+            const feedback = document.getElementById('feedback-banner');
+            closeModal();
+
+            if (isCorrect) {
+                playSound('cool');
+                temperature = Math.max(0, temperature - 35);
+                triggerEffect('❄️', null);
+                feedback.textContent = "❄️ Bonne réponse ! Thermomètre abaissé de -35° !";
+            } else {
+                playSound('shoot');
+                temperature = Math.min(100, temperature + 15);
+                triggerEffect('🔥', 'animate-shake');
+                feedback.textContent = "❌ Oups ! Mauvaise réponse, la température monte de +15° !";
+                if (temperature >= 100) {
+                    setTimeout(() => handleGameOver(), 400);
+                    return;
+                }
+            }
+            updateUI();
+        }
+
+        function triggerRealExplosion() {
+            const canvas = document.getElementById('explosion-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            canvas.classList.remove('hidden');
+
+            const cx = canvas.width * 0.52;
+            const cy = canvas.height * 0.48;
+            const maxDim = Math.max(canvas.width, canvas.height);
+
+            const fireColors = ['#ffffff', '#fef08a', '#fde047', '#fb923c', '#f97316', '#ef4444', '#dc2626'];
+            const fireParticles = [];
+            const smokeParticles = [];
+            const debrisParticles = [];
+
+            for (let i = 0; i < 95; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = (Math.random() * 0.7 + 0.3) * (maxDim * 0.022);
+                fireParticles.push({
+                    x: cx + (Math.random() - 0.5) * 30,
+                    y: cy + (Math.random() - 0.5) * 30,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    radius: Math.random() * 28 + 10,
+                    color: fireColors[Math.floor(Math.random() * fireColors.length)],
+                    alpha: 1,
+                    decay: Math.random() * 0.022 + 0.018
+                });
+            }
+
+            for (let i = 0; i < 40; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * (maxDim * 0.012) + 2;
+                smokeParticles.push({
+                    x: cx + (Math.random() - 0.5) * 60,
+                    y: cy + (Math.random() - 0.5) * 60,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 1.2,
+                    radius: Math.random() * 42 + 24,
+                    alpha: 0.75,
+                    decay: Math.random() * 0.01 + 0.008
+                });
+            }
+
+            for (let i = 0; i < 45; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * (maxDim * 0.025) + 4;
+                debrisParticles.push({
+                    x: cx,
+                    y: cy,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 4,
+                    size: Math.random() * 12 + 5,
+                    rot: Math.random() * Math.PI,
+                    vRot: (Math.random() - 0.5) * 0.3,
+                    color: Math.random() > 0.35 ? '#fb923c' : '#334155',
+                    alpha: 1
+                });
+            }
+
+            let flashAlpha = 0.95;
+            let ringRadius = 10;
+            let ringAlpha = 0.95;
+            let frame = 0;
+
+            function animateExplosion() {
+                frame++;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                // Flash blanc/doré initial
+                if (flashAlpha > 0.01) {
+                    const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, maxDim * 0.75);
+                    grad.addColorStop(0, `rgba(255, 255, 240, ${flashAlpha})`);
+                    grad.addColorStop(0.35, `rgba(253, 224, 71, ${flashAlpha * 0.7})`);
+                    grad.addColorStop(1, 'rgba(239, 68, 68, 0)');
+                    ctx.fillStyle = grad;
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                    flashAlpha *= 0.84;
+                }
+
+                // Onde de choc
+                if (ringAlpha > 0.02) {
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, ringRadius, 0, Math.PI * 2);
+                    ctx.strokeStyle = `rgba(254, 215, 170, ${ringAlpha})`;
+                    ctx.lineWidth = Math.max(2, 18 * ringAlpha);
+                    ctx.stroke();
+                    ctx.restore();
+                    ringRadius += maxDim * 0.032;
+                    ringAlpha *= 0.9;
+                }
+
+                // Fumée sombre
+                for (const s of smokeParticles) {
+                    s.x += s.vx;
+                    s.y += s.vy;
+                    s.vx *= 0.96;
+                    s.vy *= 0.96;
+                    s.radius += 0.8;
+                    s.alpha -= s.decay;
+                    if (s.alpha > 0) {
+                        ctx.beginPath();
+                        ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+                        ctx.fillStyle = `rgba(45, 45, 52, ${s.alpha})`;
+                        ctx.fill();
+                    }
+                }
+
+                // Boules de feu lumineuses
+                ctx.save();
+                ctx.globalCompositeOperation = 'lighter';
+                for (const p of fireParticles) {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vx *= 0.93;
+                    p.vy *= 0.93;
+                    p.alpha -= p.decay;
+                    if (p.alpha > 0) {
+                        ctx.globalAlpha = p.alpha;
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.radius * p.alpha + 2, 0, Math.PI * 2);
+                        ctx.fillStyle = p.color;
+                        ctx.fill();
+                    }
+                }
+                ctx.restore();
+
+                // Débris projetés avec gravité
+                for (const d of debrisParticles) {
+                    d.x += d.vx;
+                    d.y += d.vy;
+                    d.vy += 0.45;
+                    d.rot += d.vRot;
+                    d.alpha -= 0.015;
+                    if (d.alpha > 0) {
+                        ctx.save();
+                        ctx.globalAlpha = d.alpha;
+                        ctx.translate(d.x, d.y);
+                        ctx.rotate(d.rot);
+                        ctx.fillStyle = d.color;
+                        ctx.fillRect(-d.size / 2, -d.size / 2, d.size, d.size);
+                        ctx.restore();
+                    }
+                }
+
+                if (frame < 85) {
+                    requestAnimationFrame(animateExplosion);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    canvas.classList.add('hidden');
+                }
+            }
+
+            requestAnimationFrame(animateExplosion);
+        }
+
+        function handleGameOver() {
+            isAnimating = true;
+            playSound('gameover');
+
+            const mainEl = document.querySelector('main');
+            const footerEl = document.querySelector('footer');
+            const curtain = document.getElementById('fade-curtain');
+
+            // 1. Vraie explosion de particules, onde de choc, fumée et débris !
+            mainEl.classList.add('mega-shake');
+            footerEl.classList.add('mega-shake');
+            triggerRealExplosion();
+
+            // 2. Transition vers le gris / obscurité
+            setTimeout(() => {
+                curtain.style.transition = 'opacity 0.85s ease-in';
+                curtain.style.opacity = '1';
+            }, 450);
+
+            // 3. Réinitialisation pendant l'écran gris, puis la lumière s'ouvre tranquillement
+            setTimeout(() => {
+                mainEl.classList.remove('mega-shake');
+                footerEl.classList.remove('mega-shake');
+
+                resetGame();
+                document.getElementById('feedback-banner').textContent = "🔄 Surchauffe à 100° ! On recommence calmement.";
+
+                // La lumière revient doucement
+                requestAnimationFrame(() => {
+                    curtain.style.transition = 'opacity 1.6s ease-out';
+                    curtain.style.opacity = '0';
+                });
+
+                setTimeout(() => {
+                    isAnimating = false;
+                }, 1400);
+            }, 1450);
+        }
+
+        let confettiAnimId = null;
+        function stopConfettiParty() {
+            if (confettiAnimId) {
+                cancelAnimationFrame(confettiAnimId);
+                confettiAnimId = null;
+            }
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            canvas.classList.add('hidden');
+        }
+
+        function triggerConfettiParty() {
+            stopConfettiParty();
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            canvas.classList.remove('hidden');
+
+            const colors = ['#facc15', '#38bdf8', '#f43f5e', '#4ade80', '#a855f7', '#fb923c', '#f472b6', '#22d3ee'];
+            const pieces = [];
+
+            for (let i = 0; i < 160; i++) {
+                pieces.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * -canvas.height,
+                    w: Math.random() * 10 + 7,
+                    h: Math.random() * 6 + 5,
+                    vx: (Math.random() - 0.5) * 2.5,
+                    vy: Math.random() * 3.2 + 2.2,
+                    rot: Math.random() * Math.PI * 2,
+                    vRot: (Math.random() - 0.5) * 0.14,
+                    wobble: Math.random() * Math.PI * 2,
+                    wobbleSpeed: Math.random() * 0.08 + 0.04,
+                    color: colors[Math.floor(Math.random() * colors.length)]
+                });
+            }
+
+            function drawConfetti() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                for (const p of pieces) {
+                    p.wobble += p.wobbleSpeed;
+                    p.x += p.vx + Math.sin(p.wobble) * 1.4;
+                    p.y += p.vy;
+                    p.rot += p.vRot;
+
+                    if (p.y > canvas.height + 20) {
+                        p.y = -20;
+                        p.x = Math.random() * canvas.width;
+                    }
+
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rot);
+                    ctx.scale(1, Math.cos(p.wobble));
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    ctx.restore();
+                }
+
+                confettiAnimId = requestAnimationFrame(drawConfetti);
+            }
+
+            confettiAnimId = requestAnimationFrame(drawConfetti);
+        }
+
+        function handleMonsterDefeated() {
+            playSound('win');
+            const isLast = currentMonsterIndex >= MONSTERS.length - 1;
+            if (!isLast) {
+                showModal({
+                    emoji: "🏆",
+                    title: "Monstre vaincu !",
+                    message: "Excellent travail d'équipe ! Passons au monstre suivant.",
+                    showQuiz: false,
+                    btnText: "Monstre suivant ➡️",
+                    onConfirm: () => {
+                        currentMonsterIndex++;
+                        currentHp = MONSTERS[currentMonsterIndex].hp;
+                        temperature = Math.max(15, temperature - 15);
+                        updateUI();
+                    }
+                });
+            } else {
+                triggerConfettiParty();
+                showModal({
+                    emoji: "👑",
+                    title: "Victoire Totale !",
+                    message: "Félicitations ! Vous avez vaincu tous les monstres et maîtrisé votre calme !",
+                    showQuiz: false,
+                    btnText: "Rejouer 🔄",
+                    onConfirm: () => {
+                        stopConfettiParty();
+                        resetGame();
+                    }
+                });
+            }
+        }
+
+        function resetGame() {
+            assignRandomSituations();
+            currentMonsterIndex = 0;
+            currentHp = MONSTERS[0].hp;
+            temperature = 20;
+            updateUI();
+        }
+
+        function showModal({ emoji = '', title = '', message = '', showQuiz, quizQuestion, btnText = '', onConfirm }) {
+            const overlay = document.getElementById('modal-overlay');
+            const modalCard = document.getElementById('modal-card');
+            const emojiEl = document.getElementById('modal-emoji');
+            const titleEl = document.getElementById('modal-title');
+            const messageEl = document.getElementById('modal-message');
+            const quizContainer = document.getElementById('quiz-container');
+            const btn = document.getElementById('modal-btn');
+            const closeX = document.getElementById('modal-close-x');
+
+            if (showQuiz) {
+                emojiEl.classList.add('hidden');
+                titleEl.classList.add('hidden');
+                messageEl.classList.add('hidden');
+                btn.classList.add('hidden');
+                closeX.classList.remove('hidden');
+                quizContainer.classList.remove('hidden');
+                document.getElementById('quiz-question').textContent = quizQuestion;
+            } else {
+                emojiEl.classList.remove('hidden');
+                titleEl.classList.remove('hidden');
+                messageEl.classList.remove('hidden');
+                btn.classList.remove('hidden');
+                closeX.classList.add('hidden');
+                quizContainer.classList.add('hidden');
+
+                emojiEl.textContent = emoji;
+                titleEl.textContent = title;
+                messageEl.textContent = message;
+                btn.textContent = btnText;
+                btn.onclick = () => {
+                    closeModal();
+                    if (onConfirm) onConfirm();
+                };
+            }
+
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+        }
+
+        function closeModal() {
+            const overlay = document.getElementById('modal-overlay');
+            overlay.classList.add('hidden');
+            overlay.classList.remove('flex');
+        }
+
+        let devModeEnabled = false;
+
+        function syncSoundButtons() {
+            const optBtn = document.getElementById('options-sound-btn');
+            if (optBtn) {
+                optBtn.textContent = soundEnabled ? '🔊 Activé' : '🔇 Coupé';
+            }
+        }
+
+        function toggleSoundFromOptions() {
+            soundEnabled = !soundEnabled;
+            syncSoundButtons();
+        }
+
+        function renderDevLevels() {
+            const container = document.getElementById('dev-levels');
+            container.innerHTML = '';
+            MONSTERS.forEach((m, idx) => {
+                const btn = document.createElement('button');
+                const isActive = idx === currentMonsterIndex;
+                btn.className = `w-full py-2 px-3 rounded-xl text-left text-sm font-bold transition cursor-pointer flex items-center justify-between border ${
+                    isActive
+                        ? 'bg-amber-600/80 border-amber-400 text-white'
+                        : 'bg-slate-900/80 hover:bg-slate-800 border-slate-700/80 text-slate-200'
+                }`;
+                btn.innerHTML = `<span>Niveau ${idx + 1} : ${m.name}</span><span class="text-xs opacity-80">❤️ ${m.hp}</span>`;
+                btn.onclick = () => jumpToLevel(idx);
+                container.appendChild(btn);
+            });
+        }
+
+        function openOptionsMenu() {
+            if (isAnimating) return;
+            syncSoundButtons();
+            renderDevLevels();
+            const overlay = document.getElementById('options-overlay');
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+        }
+
+        function closeOptionsMenu() {
+            const overlay = document.getElementById('options-overlay');
+            overlay.classList.add('hidden');
+            overlay.classList.remove('flex');
+        }
+
+        function toggleDevMode() {
+            devModeEnabled = !devModeEnabled;
+            const btn = document.getElementById('dev-mode-btn');
+            const panel = document.getElementById('dev-panel');
+            if (devModeEnabled) {
+                btn.textContent = 'Activé';
+                btn.className = 'px-4 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-sm transition cursor-pointer border border-amber-400';
+                panel.classList.remove('hidden');
+                renderDevLevels();
+            } else {
+                btn.textContent = 'Désactivé';
+                btn.className = 'px-4 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-sm transition cursor-pointer border border-slate-700';
+                panel.classList.add('hidden');
+            }
+        }
+
+        function jumpToLevel(index) {
+            closeOptionsMenu();
+            stopConfettiParty();
+            currentMonsterIndex = index;
+            currentHp = MONSTERS[index].hp;
+            temperature = 20;
+            document.getElementById('feedback-banner').textContent = `🛠️ Niveau ${index + 1} : ${MONSTERS[index].name}`;
+            updateUI();
+        }
+
+        function triggerDevVictory() {
+            closeOptionsMenu();
+            currentMonsterIndex = MONSTERS.length - 1;
+            currentHp = 0;
+            updateUI();
+            handleMonsterDefeated();
+        }
+
+        function triggerDevGameOver() {
+            closeOptionsMenu();
+            temperature = 100;
+            updateUI();
+            handleGameOver();
+        }
+
+        window.onload = () => {
+            assignRandomSituations();
+            syncSoundButtons();
+            updateUI();
+        };
+    </script>
+</body>
+</html>
